@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-label="Airlinks">
-  <!-- Outer triangle (dark teal) -->
-  <path d="M60 8 L112 108 L8 108 Z" fill="#1D6E75"/>
-  <!-- Inner triangle overlay (lighter turquoise) -->
-  <path d="M62 32 L102 108 L40 108 Z" fill="#3EBDC1"/>
-  <!-- Highlight triangle (cyan) -->
-  <path d="M63 56 L96 108 L52 108 Z" fill="#7DD3D6" opacity="0.85"/>
-</svg>
