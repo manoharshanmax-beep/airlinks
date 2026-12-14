@@ -20,7 +20,7 @@ export function quote(f) {
   if(f.flight){
     if(!Object.hasOwn(classes,f.cabin)||!["One way","Round trip"].includes(f.route)) return problem("Choose your flight preferences.");
     const legs=f.route==="Round trip"?2:1;
-    items.push(["Flights · "+f.route, f.cabin+" × "+count, classes[f.cabin]*count*legs]);
+    items.push(["Flights · "+f.route, f.offer ? f.offer.label+" · quoted" : f.cabin+" × "+count, f.offer?.price ?? classes[f.cabin]*count*legs]);
   }
   if(f.hotel){
     if(!Object.hasOwn(stays,f.stay)||!number(f.rooms,1,f.adults)) return problem("Choose at least one room and no more rooms than adults.");

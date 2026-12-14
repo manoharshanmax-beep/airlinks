@@ -54,7 +54,8 @@ export default function Hero() {
     <>
       <section className="hero">
         <motion.div
-          className="heromedia"
+          key={s.image} className="heromedia"
+          initial={reduce?false:{scale:1.07,opacity:0.4}} animate={{scale:1,opacity:1}} transition={{duration:1.1,ease:"easeOut"}}
           style={{
             backgroundImage: "url(" + s.image + ")",
             y: reduce ? 0 : drift,
@@ -102,9 +103,9 @@ export default function Hero() {
                 )}
             </p>
             <div className="heroactions">
-              <Link className="pill lime" to="/destinations">
+              <Link className="pill lime" to="/custom-booking">
                 <Compass size={17} />
-                {t("Explore destinations", "இடங்களைப் பாருங்கள்")}
+                {t("Design your trip", "பயணத்தைத் திட்டமிடுங்கள்")}
               </Link>
               {s.video && !reduce && (
                 <button className="film" onClick={() => setPlay(!playing)}>
@@ -115,7 +116,8 @@ export default function Hero() {
             </div>
           </motion.div>
           <div className="locator">
-            <div className="loc">
+            <div className="sceneStrip">{scenes.map((scene,n)=><button type="button" key={scene.image+n} aria-label={"Show "+scene.name} aria-pressed={n===i} onClick={()=>set(n)}><img src={scene.image} alt=""/></button>)}</div>
+            <div className="loc" key={s.name}>
               <MapPin size={18} />
               <div>
                 <small>ON LOCATION</small>
@@ -140,6 +142,7 @@ export default function Hero() {
         </div>
       </section>
       <div className="wrap searchwrap">
+        <div className="travelBar"><Link to="/packages">Tour packages</Link><Link to="/custom-booking?flight=1">Flights</Link><Link to="/hotels">Hotels</Link><Link to="/visa">Visas</Link></div>
         <form
           className="discovery"
           onSubmit={(e) => {

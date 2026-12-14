@@ -13,6 +13,7 @@ import { Header, Footer, Page } from "./components/Shared";
 import Home from "./pages/Home";
 import "./styles/base.css";
 import "./styles/pages.css";
+import "./styles/premium.css";
 const pages = import.meta.glob(["./pages/*.jsx", "!./pages/Home.jsx"]);
 const routes = [
   ["about", "About"],
@@ -39,6 +40,7 @@ function App() {
   const l = useLocation(),
     { error } = useApp();
   useEffect(() => {
+    document.getElementById("arrival")?.classList.add("landed");
     window.scrollTo({ top: 0, behavior: "instant" });
     if (l.pathname === "/") document.title = "Airlinks • Travel Smarter";
   }, [l.pathname]);
@@ -55,11 +57,11 @@ function App() {
       )}
       <motion.div
         key={l.pathname}
-        initial={{ opacity: 0.85 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.18 }}
+        initial={{ opacity: 0.75, y:8 }}
+        animate={{ opacity: 1, y:0 }}
+        transition={{ duration: 0.38 }}
       >
-        <Suspense fallback={<div className="wrap skeleton" />}>
+        <Suspense fallback={<div className="routeLoad" role="status"><img src="/media/airlinks-logo.svg" alt=""/>Loading your journey…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             {routes.map(([u, C]) => (

@@ -7,12 +7,14 @@ import {api,useApp} from "../state";
 import {quote,classes,stays,visas,today,nextDay} from "../custom";
 import {rupees} from "../demo";
 import "../styles/custom.css";
+import FareSearch from "../components/FareSearch";
+import {airports,code} from "../airports";
 
 const services=[["visa","Visa assistance",BookOpen],["flight","Flights",Plane],["hotel","Hotels",Building2]];
 const draft="airlinks-custom-v1";
 function initial(){
   try {const saved=JSON.parse(sessionStorage.getItem(draft));if(saved)return saved;} catch {}
-  return {key:crypto.randomUUID(),adults:1,children:0,rooms:1,cabin:"Economy",route:"Round trip",
+  return {flight:new URLSearchParams(location.search).has("flight"),key:crypto.randomUUID(),adults:1,children:0,rooms:1,cabin:"Economy",route:"Round trip",
     stay:"3-star",purpose:"Tourist",support:"Application support"};
 }
 export default function Custom(){
@@ -21,6 +23,7 @@ export default function Custom(){
   const demo=session.mode==="demo", q=quote(f), round=f.flight&&f.route==="Round trip";
   function change(k,value){
     const v={...f,[k]:value};
+    if(["departure","destination","start","end","route","cabin","adults","children","flight"].includes(k))delete v.offer;
     if(k==="checkout")v.manualCheckout=true;
     if(k==="arrival")v.manualArrival=true;
     if(k==="start" && !v.manualArrival)v.arrival=value;
@@ -46,21 +49,22 @@ export default function Custom(){
       sessionStorage.removeItem(draft);done(r);window.scrollTo(0,0);
     } catch(e){warn(e.message)} finally{lock(false)}
   }
-  return <Page title={receipt?"Your trip":"Custom booking"} image="/media/bali.webp"
+  return <Page title={receipt?"Your trip":"Custom booking"} image="/media/iceland-hero.webp"
     desc={receipt?receipt.title:"Choose one service or combine visa assistance, flights and hotels in a single trip."}>
     {receipt?<div className="customDone">{receipt.demo?<Ticket trip={receipt}/>:<h2>Request received · {receipt.id}</h2>}
       <Link className="pill primary" to="/bookings">View my bookings</Link></div>:
     <form className="customTrip" onSubmit={submit}>
       <div className="serviceChoice">{services.map(([key,label,Icon])=>
         <button key={key} type="button" aria-pressed={!!f[key]} onClick={()=>change(key,!f[key])}>
-          <Icon size={23}/>{label}{f[key]&&<CheckCircle2 size={18}/>}
+          <Icon size={23}/><span>{label}</span><i aria-hidden="true">{f[key]?<CheckCircle2 size={20}/>:"+"}</i>
         </button>)}</div>
       <div className="formlayout">
         <section className="panel">
-          <h2>Trip details</h2>
+          <span className="eyebrow"><i/>Your itinerary</span><h2>Trip details</h2>
           <div className="fields">
-            {f.flight&&field("departure","Flying from","text",{placeholder:"Chennai"})}
-            {field("destination","Destination","text",{placeholder:"City or country",list:"cities"})}
+            {f.flight&&field("departure","Flying from","text",{placeholder:"Chennai or MAA",list:"airports"})}
+            {field("destination","Destination","text",{placeholder:"City or country",list:f.flight?"airports":"cities"})}
+            <datalist id="airports">{Object.entries(airports).map(([name,id])=><option key={name} value={name}>{id}</option>)}</datalist>
             <datalist id="cities">{data.destinations.map(d=><option key={d.id} value={d.name}/>)}</datalist>
             {field("start",f.flight?"Departure date":"Travel date","date",{min:today()})}
             {round&&field("end","Return date","date",{min:f.start||today()})}
@@ -75,7 +79,9 @@ export default function Custom(){
           {f.flight&&<><h3>Flights</h3><div className="fields">
             {field("route","Trip type",["Round trip","One way"])}
             {field("cabin","Cabin",Object.keys(classes))}
-          </div></>}
+          </div>
+          <FareSearch f={f} change={change} key={JSON.stringify([f.departure,f.destination,f.start,f.end,f.adults,f.children,f.cabin,f.route])}/>
+          </>}
           {f.hotel&&<><h3>Hotel stay</h3><div className="fields">
             {field("arrival","Check-in","date",{min:f.start||today()})}
             {field("checkout","Check-out","date",{min:f.arrival?nextDay(f.arrival):today(),max:round?f.end:undefined})}
@@ -84,14 +90,16 @@ export default function Custom(){
           </div></>}
         </section>
         <aside className="panel side">
-          <span className="eyebrow"><i/>Trip summary</span>
+          <div className="passTop"><span className="eyebrow"><i/>Trip summary</span>
+          {f.flight&&<div className="airRoute"><span>{code(f.departure)||"•••"}</span><i/><Plane size={21}/><i/><span>{code(f.destination)||"•••"}</span></div>}
+          </div>
           <h2>{f.destination||"Your trip"}</h2>
           <div aria-live="polite">
-            {q.items.map(([label,detail,sum])=><div className="tripLine" key={label}>
-              <div><strong>{label}</strong><br/><small>{detail}</small></div>{demo&&<b>{rupees(sum)}</b>}
+            {!q.items.length&&<p>Select a service to start building your trip.</p>}{q.items.map(([label,detail,sum])=><div className="tripLine" key={label}>
+              <div><strong>{label}</strong><br/><small>{detail}</small></div>{(demo||(f.offer&&label.startsWith("Flights")))&&<b>{rupees(sum)}</b>}
             </div>)}
-            {demo&&<h3>Sample total · {rupees(q.total)}</h3>}
-            {q.error&&<p>{q.error}</p>}
+            {demo&&<h3>{f.offer?"Estimated total":"Sample total"} · {rupees(q.total)}</h3>}
+            {q.error&&(f.hotel||f.visa||f.flight)&&<p>{q.error}</p>}
           </div>
           <p>{demo?"Demo only. No charges, reservations or visa submissions.":"The team will review your request and confirm availability and prices."}</p>
           {error&&<p role="alert">{error}</p>}

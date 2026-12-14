@@ -1,3 +1,4 @@
+import {fares} from "../server/fares.js";
 import { createClient } from "@supabase/supabase-js";
 import { postgres } from "../server/db.js";
 import { handle } from "../server/api.js";
@@ -8,6 +9,7 @@ export default async function handler(req) {
   const url = new URL(req.url);
   const route = url.searchParams.get("route");
   if (route) url.pathname = "/api/" + route;
+  if(url.pathname==="/api/fares")return fares(req,process.env.SERPAPI_KEY);
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
     return demo(new Request(url, req));
   }

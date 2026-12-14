@@ -1,3 +1,4 @@
+import {validOffer} from "./fares.js";
 import seed from "../src/data/catalog.json" with { type: "json" };
 import {quote} from "../src/custom.js";
 export const types = [
@@ -133,6 +134,7 @@ export async function handle(req, { db, user, mode, env = {}, auth }) {
     if (k === "session")
       return reply({
         mode,
+        fareSearch: typeof process !== "undefined" && !!process.env.SERPAPI_KEY,
         user: user ? { id: user.id, email: user.email, admin } : null,
         whatsapp: /^[1-9]\d{7,14}$/.test(env.BUSINESS_WHATSAPP || "")
           ? env.BUSINESS_WHATSAPP
@@ -245,6 +247,7 @@ export async function handle(req, { db, user, mode, env = {}, auth }) {
       }
       if(v.kind==="Custom booking"){
         const options={...v.options,destination:d.destination,departure:d.departure,start:d.start,end:d.end,adults:d.adults,children:d.children};
+        if(options.flight && options.offer && !await validOffer(options,process.env.SERPAPI_KEY)) fail(400,"Fare expired or changed. Check fares again.");
         const q=quote(options);
         if(q.error) fail(400,q.error);
         d.title="Custom trip · "+d.destination;

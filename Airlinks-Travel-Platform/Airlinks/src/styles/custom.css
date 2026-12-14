@@ -9,3 +9,34 @@
 .customDone{text-align:center}
 .customDone .ticket{text-align:left;overflow-wrap:anywhere}
 @media(max-width:660px){.serviceChoice{gap:6px}.serviceChoice button{font-size:.82rem;flex-direction:column;padding:14px 4px;gap:5px}.customTrip .fields{grid-template-columns:minmax(0,1fr)}}
+.customTrip .serviceChoice{gap:16px}
+.serviceChoice button:nth-child(1){--scene:url(/media/paris.webp)}
+.serviceChoice button:nth-child(2){--scene:url(/media/dubai.webp)}
+.serviceChoice button:nth-child(3){--scene:url(/media/maldives.webp)}
+.customTrip .serviceChoice button{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;align-items:flex-end;min-height:144px;background:#173c36;color:white;text-shadow:0 1px 5px #081b18a8;border:0;padding:22px;gap:12px;border-radius:18px;font-size:1.1rem;animation:riseIn .55s backwards;transition:box-shadow .3s}
+.serviceChoice button:nth-child(2){animation-delay:.09s}
+.serviceChoice button:nth-child(3){animation-delay:.18s}
+.serviceChoice button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#041f21e8,transparent 95%),var(--scene) center 50%/cover;transition:transform .75s}
+.serviceChoice button:hover:before,.serviceChoice button[aria-pressed=true]:before{transform:scale(1.09)}
+.serviceChoice button i{position:absolute;right:14px;top:14px;border:1px solid #ffffff90;border-radius:50%;background:#081b1877;color:white;display:grid;place-items:center;width:30px;height:30px;font-style:normal;font-weight:400;font-size:21px}
+.customTrip .serviceChoice button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px #bc9559}
+.serviceChoice button[aria-pressed=true] i{background:var(--lime);color:#142e26}
+.customTrip .panel{border-radius:22px;box-shadow:0 12px 40px #10292209}
+.customTrip .fields,.fareSearch,.tripLine{animation:riseIn .4s ease-out both}
+.customTrip .panel h2{margin-top:12px;font-size:1.85rem}
+.customTrip input,.customTrip select{border-radius:11px;min-height:48px;padding:12px}
+.customTrip .side{--pad:clamp(18px,2.6vw,36px);overflow:hidden}
+.passTop{background:linear-gradient(115deg,#092925,#145047);color:white;margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 22px;padding:24px var(--pad);border-bottom:2px dashed var(--lime)}
+.passTop .eyebrow{color:var(--lime)}
+.airRoute{display:flex;align-items:center;gap:9px;margin-top:16px;font:26px Georgia}
+.airRoute i{flex:1;border-top:1px dashed #ffffff70;animation:draw .7s}
+.airRoute svg{transform:rotate(45deg);color:var(--lime)}
+.fareSearch{background:var(--tint);padding:18px;border-radius:14px}
+.fareButtons{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.fareButtons a{display:flex;align-items:center;gap:3px;font-weight:600;text-decoration:underline}
+.fareSearch .tripLine{width:100%;text-align:left;padding:12px;border-radius:10px;background:var(--surface);font-size:.88rem}
+.fareSearch .tripLine[aria-pressed=true]{outline:2px solid #bc9559}
+.spin{animation:turn 1s linear infinite}
+@media(max-width:850px){.customTrip .formlayout{grid-template-columns:minmax(0,1fr)}.customTrip .side{position:static}}
+@media(max-width:660px){.customTrip .serviceChoice{gap:9px}.customTrip .serviceChoice button{font-size:.83rem;justify-content:flex-end;align-items:flex-start;text-align:left;min-height:134px;padding:10px;gap:6px}.serviceChoice button i{top:8px;right:8px;width:24px;height:24px}.customTrip input,.customTrip select{font-size:16px}}
+.fareButtons a.pill{font-size:.88rem;text-decoration:none;white-space:normal}
