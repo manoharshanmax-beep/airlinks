@@ -17,3 +17,25 @@ test("sandbox login, fare and isolation", async t=>{
   assert.equal(result.status,"Confirmed");
   assert.equal((await call("admin/requests",undefined,cookie)).status,403);
 });
+
+test("custom travel quotes, date rules and service combinations", async t=>{
+  if(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)return t.skip();
+  const email="demo@airlinks.example";
+  const post=(route,body,cookie="")=>handler(new Request("https://example.test/api?route="+route,{
+    method:"POST",headers:{cookie,origin:"https://example.test"},body:JSON.stringify(body)
+  }));
+  const cookie=(await post("auth/login",{email,password:"Travel1234"})).headers.get("set-cookie");
+  const request={kind:"Custom booking",name:"Demo",email,key:"custom",destination:"Dubai",departure:"Chennai",
+    start:"2099-01-01",end:"2099-01-05",adults:1,children:0,total:1};
+  const options={purpose:"Tourist",support:"Application support",cabin:"Economy",route:"Round trip",
+    rooms:1,stay:"3-star",arrival:request.start,checkout:request.end};
+  for(let mask=0;mask<8;mask++){
+    const res=await post("requests",{...request,options:{...options,visa:!!(mask&1),flight:!!(mask&2),hotel:!!(mask&4)}},cookie);
+    if(!mask){assert.equal(res.status,400);continue;}
+    const r=await res.json();
+    assert.equal(r.status,"Confirmed");
+    assert.equal(r.total,(mask&1?2400:0)+(mask&2?24000:0)+(mask&4?12800:0));
+  }
+  const bad=await post("requests",{...request,options:{...options,hotel:true,checkout:request.start}},cookie);
+  assert.equal(bad.status,400);
+});

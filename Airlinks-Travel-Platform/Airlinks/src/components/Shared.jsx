@@ -52,6 +52,8 @@ export function Header() {
       ["/about", t("About us", "எங்களைப் பற்றி")],
     ],
     menu = [
+      ["/custom-booking", "Custom booking"],
+      ["/planner", "Trip planner"],
       ["/flights", "Flight enquiries"],
       ["/hotels", "Hotel enquiries"],
       ["/visa", "Visa assistance"],
@@ -87,9 +89,9 @@ export function Header() {
             {lang}
             <ChevronDown size={12} />
           </button>
-          <Link className="pill lime" to="/planner">
+          <Link className="pill lime" to="/custom-booking">
             <Compass size={16} />
-            {t("Plan a trip", "பயணத் திட்டம்")}
+            {t("Custom booking", "தனிப்பயன் முன்பதிவு")}
           </Link>
           <button
             className="menubtn"
@@ -183,6 +185,7 @@ export function Footer() {
           [
             "Travel services",
             [
+              ["Custom booking", "custom-booking"],
               ["Trip planner", "planner"],
               ["Flights", "flights"],
               ["Hotels", "hotels"],

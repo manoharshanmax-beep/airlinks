@@ -1,0 +1,11 @@
+.serviceChoice{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.serviceChoice button{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 10px;font-weight:700}
+.serviceChoice button[aria-pressed=true]{background:var(--lime);color:#172923;border-color:#73843b}
+.customTrip .panel,.customTrip input,.customTrip select{min-width:0;overflow-wrap:anywhere}
+.customTrip .panel h3,.tripLine{border-top:1px solid var(--line);padding-top:16px;margin:12px 0}
+.tripLine{display:flex;justify-content:space-between;gap:8px}
+.customTrip .side p,.customTrip section p{font-size:.9rem;color:var(--muted)}
+.customTrip button:disabled{opacity:.6;cursor:default}
+.customDone{text-align:center}
+.customDone .ticket{text-align:left;overflow-wrap:anywhere}
+@media(max-width:660px){.serviceChoice{gap:6px}.serviceChoice button{font-size:.82rem;flex-direction:column;padding:14px 4px;gap:5px}.customTrip .fields{grid-template-columns:minmax(0,1fr)}}

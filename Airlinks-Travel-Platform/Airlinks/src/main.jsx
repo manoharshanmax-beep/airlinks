@@ -25,6 +25,7 @@ const routes = [
   ["flights", "Flights"],
   ["hotels", "Hotels"],
   ["visa", "Visa"],
+  ["custom-booking", "Custom"],
   ["planner", "Planner"],
   ["contact", "Contact"],
   ["gallery", "Gallery"],

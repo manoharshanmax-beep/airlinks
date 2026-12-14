@@ -38,8 +38,8 @@ export async function api(path, method = "GET", v) {
     history("al-demo-saved", rows => method === "PUT" ? [...new Set([id,...rows])] : rows.filter(x=>x!==id));
   }
   if (j.demo && path === "requests" && method === "POST") {
-    const {key,id,created,kind,destination,start,end,adults,children,total,title,status,demo} = j;
-    history("al-demo-requests", rows => [{key,id,created,kind,destination,start,end,adults,children,total,title,status,demo},...rows.filter(r=>r.key!==key)]);
+    const {key,id,created,kind,destination,start,end,adults,children,total,title,status,demo,items,departure,hotel} = j;
+    history("al-demo-requests", rows => [{key,id,created,kind,destination,start,end,adults,children,total,title,status,demo,items,departure,hotel},...rows.filter(r=>r.key!==key)]);
   }
   return j;
 }

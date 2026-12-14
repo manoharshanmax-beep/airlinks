@@ -7,9 +7,9 @@ export default function Ticket({trip}) {
     <h2>Booking confirmed</h2>
     <h3>{trip.title}</h3>
     <dl className="summary">
-      {[["Booking ID",trip.id],["Departure",trip.start],["Return",trip.end],["Travellers",trip.adults+" adult(s) · "+(trip.children||0)+" child(ren)"],["Sample total",rupees(trip.total)]].map(([label,value])=>value && <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      {[["Booking ID",trip.id],["From",trip.departure],["Departure",trip.start],["Hotel dates",trip.hotel],["Return",trip.end],["Travellers",trip.adults+" adult(s) · "+(trip.children||0)+" child(ren)"],...(trip.items||[]).map(([label,detail,sum])=>[label,detail+" · "+rupees(sum)]),["Sample total",rupees(trip.total)]].map(([label,value])=>value && <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
-    <p>Demo only. No payment was taken or travel reserved.</p>
+    <p>Demo only. No payment was taken, travel reserved or visa application submitted.</p>
     <button className="pill lime" onClick={e=>{
       const el=e.currentTarget.closest(".ticket");
       el.classList.add("printing");window.print();el.classList.remove("printing");

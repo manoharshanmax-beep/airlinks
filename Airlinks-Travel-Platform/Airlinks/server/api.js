@@ -1,4 +1,5 @@
 import seed from "../src/data/catalog.json" with { type: "json" };
+import {quote} from "../src/custom.js";
 export const types = [
   "destinations",
   "packages",
@@ -204,6 +205,7 @@ export async function handle(req, { db, user, mode, env = {}, auth }) {
       if (
         ![
           "Trip planner",
+          "Custom booking",
           "Flight",
           "Hotel",
           "Visa",
@@ -241,6 +243,18 @@ export async function handle(req, { db, user, mode, env = {}, auth }) {
         )
           fail(400, "Check the selected package and travel date.");
       }
+      if(v.kind==="Custom booking"){
+        const options={...v.options,destination:d.destination,departure:d.departure,start:d.start,end:d.end,adults:d.adults,children:d.children};
+        const q=quote(options);
+        if(q.error) fail(400,q.error);
+        d.title="Custom trip · "+d.destination;
+        if(!options.flight) d.departure="";
+        if(!options.flight || options.route!=="Round trip") d.end="";
+        d.items=q.items;
+        if(options.hotel) d.hotel=options.arrival+" → "+options.checkout;
+        d.requirements=d.items.map(([service,detail])=>service+" · "+detail).join(" / ");
+        if(mode==="demo") Object.assign(d,{total:q.total,demo:true});
+      }
       const key = "req:" + user.id + ":" + v.key,
         r = {
           ...d,
@@ -248,7 +262,7 @@ export async function handle(req, { db, user, mode, env = {}, auth }) {
           id: "AL-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
           owner: user.id,
           kind: v.kind,
-          status: "Received",
+          status: d.demo ? "Confirmed" : "Received",
           created: new Date().toISOString(),
         };
       if (!(await db.save(key, "requests", user.id, r, true)))
