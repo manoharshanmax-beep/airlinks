@@ -54,3 +54,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b28846;outline-offset
 }
 @media(max-width:640px){.hero{height:600px}.herowrap{padding-top:116px}.hero h1{font-size:clamp(3.4rem,15vw,4.6rem)}.hero p{font-size:.92rem}.locator{bottom:80px}}
 @media(prefers-reduced-motion:reduce){#arrival.landed{display:none!important}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#arrival.landed{animation:touchDown .25s both}
+.heromedia{animation:sceneIn .55s ease-out}
+@keyframes sceneIn{from{opacity:.68;transform:scale(1.012)}}
+.hero .herocopy>*:nth-child(n){animation:riseIn .44s .06s backwards}
+.hero .herocopy .heroactions{animation-delay:.13s}
+.pageEnter{animation:pageEnter .2s ease-out}
+@keyframes pageEnter{from{opacity:.85}}
+.travelBar{overflow-x:auto;white-space:nowrap;gap:clamp(14px,3vw,34px);scrollbar-width:thin}
+.fareNote{display:grid;gap:6px;border-top:1px dashed var(--line);margin:20px 0;padding:18px 0 0}
+.fareNote small{color:var(--muted)}
+.fareNote b{font-family:Georgia,serif;font-size:1.4rem;font-weight:400}
+.fareNote a{text-decoration:underline}
+@media(max-width:640px){
+ .travelBar{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+ .travelBar a{padding:9px 0}.travelBar a:first-child:after{display:none}
+ .sceneStrip{display:none}.dest,.pack{animation:none}
+}
+.dest .gradient{background:linear-gradient(0deg,#051b1af5,rgba(5,27,26,.55) 38%,transparent 76%)}
+.dest .caption{right:18px}
+.dest .caption h3{font:normal clamp(1.55rem,2.55vw,2.45rem) Georgia;letter-spacing:-.04em}
+.destFare{border-top:1px solid #ffffff4a;margin-top:12px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.destFare span,.destFare b{display:flex;align-items:center;gap:5px;font-size:.76rem}
+.destFare b{color:#f8d497;font-size:.99rem}
+.destFare b small{font-size:.68rem;font-weight:400}
+.destFare svg{transform:rotate(40deg)}
+@media(max-width:640px){.dest .caption{right:10px}.destFare{margin-top:6px;padding-top:7px}.destFare span{font-size:.68rem}.dest .tag{max-width:67%;font-size:.53rem}}

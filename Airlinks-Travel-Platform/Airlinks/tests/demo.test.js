@@ -34,8 +34,22 @@ test("custom travel quotes, date rules and service combinations", async t=>{
     if(!mask){assert.equal(res.status,400);continue;}
     const r=await res.json();
     assert.equal(r.status,"Confirmed");
-    assert.equal(r.total,(mask&1?2400:0)+(mask&2?24000:0)+(mask&4?12800:0));
+    assert.equal(r.total,(mask&1?2400:0)+(mask&2?24542:0)+(mask&4?12800:0));
   }
   const bad=await post("requests",{...request,options:{...options,hotel:true,checkout:request.start}},cookie);
   assert.equal(bad.status,400);
+});
+
+test("published examples cover destinations and keep transport modes separate", async()=>{
+  const {quote}=await import("../src/custom.js");
+  const {routes,packageFlight}=await import("../src/routes.js");
+  const {default:catalog}=await import("../src/data/catalog.json",{with:{type:"json"}});
+  for(const d of catalog.destinations)assert.ok(packageFlight(d.id),d.name);
+  for(const [mode,list] of Object.entries(routes))for(const r of list){
+    const f={mode,flight:true,route:"One way",cabin:"Economy",start:"2099-01-01",departure:r.from,destination:r.to,adults:2,children:0};
+    const q=quote(f);
+    assert.equal(q.error,"");
+    assert.equal(q.total,r.price*2);
+    if(mode!=="flight")assert.ok(quote({...f,destination:"Invalid"}).error);
+  }
 });

@@ -40,3 +40,15 @@
 @media(max-width:850px){.customTrip .formlayout{grid-template-columns:minmax(0,1fr)}.customTrip .side{position:static}}
 @media(max-width:660px){.customTrip .serviceChoice{gap:9px}.customTrip .serviceChoice button{font-size:.83rem;justify-content:flex-end;align-items:flex-start;text-align:left;min-height:134px;padding:10px;gap:6px}.serviceChoice button i{top:8px;right:8px;width:24px;height:24px}.customTrip input,.customTrip select{font-size:16px}}
 .fareButtons a.pill{font-size:.88rem;text-decoration:none;white-space:normal}
+.modePanel{margin:6px 0 20px}
+.modeTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;background:var(--tint);border-radius:16px;margin-bottom:18px}
+.modeTabs button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.91rem;padding:12px 4px;border-radius:12px;transition:background .18s,color .18s}
+.modeTabs button[aria-pressed=true]{background:#123d37;color:#f8daa7;box-shadow:0 4px 9px #142d2526}
+.routeCard{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;padding:20px;border-radius:16px;border:1px solid #b3986045;background:linear-gradient(125deg,#dfbf791a,transparent)}
+.routeCard strong{display:block;font:1.3rem Georgia;margin-top:6px}
+.routeCard small{color:var(--muted);font-size:.78rem}
+.routeCard div small{letter-spacing:.11em;font-size:.64rem}
+.routeCard b{font:1.7rem Georgia;text-align:right}
+.routeCard a{font-size:.82rem;text-align:right;text-decoration:underline}
+.airRoute.surface{font-size:1rem}.airRoute.surface svg{transform:none;flex-shrink:0}
+@media(max-width:560px){.modeTabs button{font-size:.8rem;gap:4px;flex-direction:column}.routeCard{padding:14px;gap:10px}.routeCard strong{font-size:1.05rem}.routeCard b{font-size:1.25rem}.routeCard small,.routeCard a{grid-column:1/-1;text-align:left}}

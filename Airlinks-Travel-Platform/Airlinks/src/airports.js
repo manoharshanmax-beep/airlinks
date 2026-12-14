@@ -1,12 +1,12 @@
 export const airports = {
   Chennai:"MAA",Madurai:"IXM",Coimbatore:"CJB",Thoothukudi:"TCR",Trichy:"TRZ",Delhi:"DEL","New Delhi":"DEL",
   Mumbai:"BOM",Hyderabad:"HYD",Kochi:"COK",Bengaluru:"BLR",Bangalore:"BLR",Kolkata:"CCU",Jaipur:"JAI",
-  Goa:"GOI",Ahmedabad:"AMD",Pune:"PNQ",Trivandrum:"TRV",Bali:"DPS",Dubai:"DXB",Maldives:"MLE",Malé:"MLE",
+  Goa:"GOI",Ahmedabad:"AMD",Pune:"PNQ",Trivandrum:"TRV",Bali:"DPS",Dubai:"DXB",Maldives:"MLE",Male:"MLE",
   Bangkok:"BKK",Phuket:"HKT",Tokyo:"TYO",Paris:"PAR",Orlando:"MCO",Reykjavik:"KEF",Rome:"ROM",
   "New York":"NYC",London:"LON",Singapore:"SIN",Colombo:"CMB","Kuala Lumpur":"KUL",Sydney:"SYD",Doha:"DOH"
 };
 export function code(value=""){
-  const name=String(value).trim().toUpperCase();
+  const name=String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toUpperCase();
   return /^[A-Z]{3}$/.test(name)?name:Object.entries(airports).find(([city])=>city.toUpperCase()===name)?.[1];
 }
 export function flightParams(f){

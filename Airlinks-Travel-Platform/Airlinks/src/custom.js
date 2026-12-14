@@ -1,3 +1,4 @@
+import {findRoute} from "./routes.js";
 export const classes = {"Economy":12000,"Premium economy":19000,"Business":34000};
 export const stays = {"3-star":3200,"4-star":5500,"5-star":9200};
 export const visas = {"Document review":900,"Application support":2400,"Appointment assistance":1400};
@@ -18,9 +19,16 @@ export function quote(f) {
     items.push(["Visa · "+f.purpose, f.support+" × "+count, visas[f.support]*count]);
   }
   if(f.flight){
-    if(!Object.hasOwn(classes,f.cabin)||!["One way","Round trip"].includes(f.route)) return problem("Choose your flight preferences.");
+    const ground=f.mode==="train"||f.mode==="ferry";
+    const ref=findRoute(f);
+    if(ground && (!ref||f.route!=="One way"||f.offer))return problem("Choose an available one-way route.");
+    if((!ground&&!Object.hasOwn(classes,f.cabin))||!["One way","Round trip"].includes(f.route)) return problem("Choose your flight preferences.");
     const legs=f.route==="Round trip"?2:1;
-    items.push(["Flights · "+f.route, f.offer ? f.offer.label+" · quoted" : f.cabin+" × "+count, f.offer?.price ?? classes[f.cabin]*count*legs]);
+    const label=ground?(f.mode==="train"?"Train":"Ferry"):"Flights";
+    const base=ref?.price??12000;
+    const unit=ground?base:Math.round(base*classes[f.cabin]/12000);
+    const detail=ground?"Reference":f.cabin;
+    items.push([label+" · "+f.route, f.offer ? f.offer.label+" · quoted" : detail+" × "+count, f.offer?.price ?? unit*count*legs]);
   }
   if(f.hotel){
     if(!Object.hasOwn(stays,f.stay)||!number(f.rooms,1,f.adults)) return problem("Choose at least one room and no more rooms than adults.");

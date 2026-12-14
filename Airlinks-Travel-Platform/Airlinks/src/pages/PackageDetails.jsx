@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../state";
 import { Page, duration, download } from "../components/Shared";
+import {packageFlight} from "../routes";
+import {rupees} from "../demo";
 export default function PackageDetails() {
   const { id } = useParams(),
     { data, price, session, fx } = useApp(),
@@ -13,6 +15,7 @@ export default function PackageDetails() {
         <Link to="/packages">See all packages</Link>
       </Page>
     );
+  const air=packageFlight(p.destinationId);
   const sections = [
       ["Day-by-day itinerary", p.itinerary],
       ["Accommodation", p.accommodation],
@@ -77,6 +80,13 @@ export default function PackageDetails() {
           <Link className="pill subtle" to={url + "&kind=Package"}>
             Enquire now
           </Link>
+          {air&&<div className="fareNote">
+            <small>FLIGHT ONLY · ONE WAY</small>
+            <strong>Chennai → {air.to}</strong>
+            <b>{rupees(air.price)} per person</b>
+            <small>Example from <a href={air.url} target="_blank" rel="noreferrer">Skyscanner ↗</a> · 14 Dec 2026. Separate from the package price.</small>
+            <Link className="quiet" to={"/custom-booking?flight=1&to="+encodeURIComponent(air.to)}>Compare flight fares →</Link>
+          </div>}
           {session.whatsapp && (
             <a
               href={

@@ -1,3 +1,6 @@
+import {packageFlight} from "../routes";
+import {rupees} from "../demo";
+import {Plane} from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
@@ -54,6 +57,9 @@ export function Header() {
     menu = [
       ["/custom-booking", "Custom booking"],
       ["/planner", "Trip planner"],
+      ["/custom-booking?flight=1","Flight prices"],
+      ["/custom-booking?train=1","Train fares"],
+      ["/custom-booking?ferry=1","Ships & ferries"],
       ["/flights", "Flight enquiries"],
       ["/hotels", "Hotel enquiries"],
       ["/visa", "Visa assistance"],
@@ -280,6 +286,7 @@ export function Page({ title, desc, image, children }) {
   );
 }
 export function Destination({ d }) {
+  const air=packageFlight(d.id);
   const { heart, saved } = useApp();
   return (
     <article className="dest">
@@ -293,6 +300,7 @@ export function Destination({ d }) {
             {d.country}
           </small>
           <h3>{d.name}</h3>
+          {air && <div className="destFare"><span><Plane size={13}/> Chennai · one way</span><b>{rupees(air.price)} <small>sample</small></b></div>}
         </div>
       </Link>
       <button

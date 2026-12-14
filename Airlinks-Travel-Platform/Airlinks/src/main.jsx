@@ -7,7 +7,7 @@ import {
   Link,
   useLocation,
 } from "react-router-dom";
-import { MotionConfig, motion } from "framer-motion";
+
 import { Provider, useApp } from "./state";
 import { Header, Footer, Page } from "./components/Shared";
 import Home from "./pages/Home";
@@ -40,12 +40,13 @@ function App() {
   const l = useLocation(),
     { error } = useApp();
   useEffect(() => {
-    document.getElementById("arrival")?.classList.add("landed");
+    const loader=document.getElementById("arrival");
+    if(loader){loader.classList.add("landed");setTimeout(()=>loader.remove(),320);}
     window.scrollTo({ top: 0, behavior: "instant" });
     if (l.pathname === "/") document.title = "Airlinks • Travel Smarter";
   }, [l.pathname]);
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -55,12 +56,7 @@ function App() {
           {error} Showing the available travel catalogue.
         </p>
       )}
-      <motion.div
-        key={l.pathname}
-        initial={{ opacity: 0.75, y:8 }}
-        animate={{ opacity: 1, y:0 }}
-        transition={{ duration: 0.38 }}
-      >
+      <div key={l.pathname+l.search} className="pageEnter">
         <Suspense fallback={<div className="routeLoad" role="status"><img src="/media/airlinks-logo.svg" alt=""/>Loading your journey…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -79,9 +75,9 @@ function App() {
             />
           </Routes>
         </Suspense>
-      </motion.div>
+      </div>
       <Footer />
-    </MotionConfig>
+    </>
   );
 }
 createRoot(document.getElementById("root")).render(

@@ -1,11 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+
 import {
   Compass,
   Pause,
@@ -20,13 +15,11 @@ import {
 import { useApp } from "../state";
 export default function Hero() {
   const { data, t } = useApp(),
-    reduce = useReducedMotion(),
+    reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
     nav = useNavigate(),
     ref = useRef(null),
-    [playing, setPlay] = useState(!reduce),
+    [playing, setPlay] = useState(!reduce && !navigator.connection?.saveData && innerWidth>700),
     [i, set] = useState(0);
-  const { scrollY } = useScroll();
-  const drift = useTransform(scrollY, [0, 800], [0, 80]);
   const scenes = [
       ...data.banners.map((b) => ({
         name: b.title,
@@ -45,42 +38,39 @@ export default function Hero() {
     ],
     s = scenes[i % scenes.length];
   useEffect(() => {
-    if (!ref.current) return;
-    if (playing && !reduce) ref.current.play().catch(() => setPlay(false));
-    else ref.current.pause();
-  }, [playing, i, reduce]);
+    const video=ref.current;
+    if(!video)return;
+    let visible=false,active=true;
+    function sync(){
+      if(playing&&visible&&!document.hidden&&!reduce)video.play().catch(e=>{if(active&&e.name!=="AbortError")setPlay(false)});
+      else video.pause();
+    }
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+    observer.observe(video);
+    document.addEventListener("visibilitychange",sync);
+    return ()=>{active=false;observer.disconnect();document.removeEventListener("visibilitychange",sync);video.pause()};
+  },[playing,s.video,reduce]);
   const move = (n) => set((i + n + scenes.length) % scenes.length);
   return (
     <>
       <section className="hero">
-        <motion.div
-          key={s.image} className="heromedia"
-          initial={reduce?false:{scale:1.07,opacity:0.4}} animate={{scale:1,opacity:1}} transition={{duration:1.1,ease:"easeOut"}}
-          style={{
-            backgroundImage: "url(" + s.image + ")",
-            y: reduce ? 0 : drift,
-          }}
-        >
+        <div key={s.image} className="heromedia" style={{backgroundImage:"url("+s.image+")"}}>
           {s.video && !reduce && (
             <video
               ref={ref}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               poster={s.image}
               src={s.video}
             />
           )}
-        </motion.div>
-        <div className="cloudmist" aria-hidden="true" />
+        </div>
+        
         <div className="herofade" />
         <div className="wrap herowrap">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="herocopy"
-          >
+          <div className="herocopy">
             <span className="eyebrow">
               <i />
               {t("THE AIRLINKS COLLECTION", "ஏர்லிங்க்ஸ் பயணத் தொகுப்பு")}
@@ -114,7 +104,7 @@ export default function Hero() {
                 </button>
               )}
             </div>
-          </motion.div>
+          </div>
           <div className="locator">
             <div className="sceneStrip">{scenes.map((scene,n)=><button type="button" key={scene.image+n} aria-label={"Show "+scene.name} aria-pressed={n===i} onClick={()=>set(n)}><img src={scene.image} alt=""/></button>)}</div>
             <div className="loc" key={s.name}>
@@ -142,7 +132,7 @@ export default function Hero() {
         </div>
       </section>
       <div className="wrap searchwrap">
-        <div className="travelBar"><Link to="/packages">Tour packages</Link><Link to="/custom-booking?flight=1">Flights</Link><Link to="/hotels">Hotels</Link><Link to="/visa">Visas</Link></div>
+        <div className="travelBar"><Link to="/packages">Tour packages</Link><Link to="/custom-booking?flight=1">Flights</Link><Link to="/custom-booking?train=1">Trains</Link><Link to="/custom-booking?ferry=1">Ships</Link><Link to="/hotels">Hotels</Link><Link to="/visa">Visas</Link></div>
         <form
           className="discovery"
           onSubmit={(e) => {

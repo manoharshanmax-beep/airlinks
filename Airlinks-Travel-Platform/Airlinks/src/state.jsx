@@ -93,13 +93,14 @@ export function Provider({ children }) {
   useEffect(() => {
     reload();
     identify();
+    let last=Date.now();
     const fn = () => {
-      if (!document.hidden) reload();
+      if (!document.hidden && Date.now()-last>180000){last=Date.now();reload()}
     };
     window.addEventListener("focus", fn);
-    const id = setInterval(fn, 45000);
+
     return () => {
-      clearInterval(id);
+
       window.removeEventListener("focus", fn);
     };
   }, []);
