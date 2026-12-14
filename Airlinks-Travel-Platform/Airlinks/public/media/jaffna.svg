@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+ <title>Nagapattinam to Kankesanthurai ferry route · schematic</title>
+ <defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#0a2930"/><stop offset="1" stop-color="#147777"/></linearGradient>
+ <pattern id="waves" width="90" height="26" patternUnits="userSpaceOnUse"><path d="M0 10Q23 0 45 10T90 10" stroke="#fff" stroke-opacity=".11" fill="none"/></pattern></defs>
+ <path fill="url(#sea)" d="M0 0h800v480H0z"/><path fill="url(#waves)" d="M0 0h800v480H0z"/>
+ <path d="M165 271 Q400 100 635 271" stroke="#f1d396" stroke-width="3" stroke-dasharray="9 9" fill="none"/>
+ <g fill="#ffe2a5"><circle cx="165" cy="271" r="8"/><circle cx="635" cy="271" r="8"/><circle cx="400" cy="190" r="55"/></g>
+ <g fill="none" stroke="#143639" stroke-width="5" stroke-linejoin="round"><path d="M370 186l30-10 30 10-10 22h-40zM381 181v-17h38v17M400 164v-10M400 177v30M367 216h66"/></g>
+ <g font-family="Georgia,serif" font-size="29" text-anchor="middle" fill="white"><text x="165" y="327">Nagapattinam</text><text x="635" y="327">Kankesanthurai</text></g></svg>

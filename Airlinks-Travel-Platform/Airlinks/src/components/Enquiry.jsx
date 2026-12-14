@@ -1,3 +1,5 @@
+import Journey from "../components/Journey";
+import {journey} from "../journeys";
 import React, { useState, useEffect } from "react";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { Check, Send } from "lucide-react";
@@ -55,7 +57,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
   },[demo]);
   const full = ["Trip planner", "Package", "Booking"].includes(kind),
     general = kind === "General",
-    fields = booking ? ["name","email","destination","start","adults","children"] : [
+    fields = kind==="Booking" && journey(pack?.id) ? ["name","email","destination","start","adults","children"] : [
       "name",
       "email",
       ...(!general
@@ -123,6 +125,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
           Your reference is <b>{receipt.id}</b>. Follow its status in My
           bookings.
         </p>
+        <Journey plan={receipt.plan}/>
         {receipt.notification === "Delivery failed" && (
           <p>Your enquiry was saved. Email notification failed.</p>
         )}
@@ -150,6 +153,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
             {err}
           </p>
         )}
+        {pack && <Journey plan={journey(pack.id,f.start)}/>}
         {review ? (
           <>
             <dl className="summary">

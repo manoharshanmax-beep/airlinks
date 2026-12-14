@@ -1,4 +1,5 @@
 export const rates = {
+  "jaffna-sea": 21900, "alibaug-sea": 6500,
   "maldives-honeymoon-bliss": 98900, "bali-discovery": 62900,
   "european-capitals": 189900, "dubai-luxury-weekend": 54900,
   "paris-stay": 89900, "bali-beach": 41900, "tokyo-stay": 95900,

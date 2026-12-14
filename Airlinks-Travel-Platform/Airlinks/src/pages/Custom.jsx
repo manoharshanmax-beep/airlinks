@@ -91,6 +91,7 @@ export default function Custom(){
               <b>{rupees(reference.price)}</b>
               <small>Reference checked 14 Dec 2026 · Prices vary by date and availability.</small>
               <a href={reference.url} target="_blank" rel="noreferrer">Check {reference.source} ↗</a>
+              {reference.pack&&<div style={{gridColumn:"1/-1"}}><p>{reference.note}</p><Link className="quiet" to={"/packages/"+reference.pack}>See the return trip with hotel and transfers →</Link></div>}
             </div>}
           </div>}
           <div className="fields">
@@ -126,6 +127,7 @@ export default function Custom(){
           {f.flight&&<div className={surface?"airRoute surface":"airRoute"}><span>{surface?f.departure:code(f.departure)||"•••"}</span><i/><ModeIcon size={21}/><i/><span>{surface?f.destination:code(f.destination)||"•••"}</span></div>}
           </div>
           <h2>{f.destination||"Your trip"}</h2>
+          {reference?.pack&&<p>One-way ferry ticket only. Hotel and road transfers are separate.</p>}
           <div aria-live="polite">
             {!q.items.length&&<p>Select a service to start building your trip.</p>}{q.items.map(([label,detail,sum])=><div className="tripLine" key={label}>
               <div><strong>{label}</strong><br/><small>{detail}</small></div>{(demo||(f.offer&&label.startsWith("Flights")))&&<b>{rupees(sum)}</b>}

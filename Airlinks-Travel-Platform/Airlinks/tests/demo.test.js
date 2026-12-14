@@ -53,3 +53,16 @@ test("published examples cover destinations and keep transport modes separate", 
     if(mode!=="flight")assert.ok(quote({...f,destination:"Invalid"}).error);
   }
 });
+
+test("every package has stay dates, accommodation and a return leg",async()=>{
+ const {journey}=await import("../src/journeys.js");
+ const {default:catalog}=await import("../src/data/catalog.json",{with:{type:"json"}});
+ for(const p of catalog.packages){
+   const j=journey(p.id,"2028-02-28");
+   assert.ok(j.origin && j.back && j.legs.length,p.id);
+   assert.equal(j.nights,p.nights,p.id);
+   assert.equal(j.legs.at(-1).checkout,j.end);
+   for(const l of j.legs)assert.ok(l.hotel && l.route && l.checkin<l.checkout);
+ }
+ assert.equal(journey("jaffna-sea","2028-02-28").end,"2028-03-01");
+});

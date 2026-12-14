@@ -1,0 +1,11 @@
+.journey{margin:20px 0;border:1px solid var(--line);background:var(--surface);border-radius:18px;overflow:hidden;text-align:left;overflow-wrap:anywhere;font-size:.91rem}
+.journeyTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:#ffe3b3;background:#133e37;padding:15px 20px;font-weight:600}
+.journey .stop{position:relative;padding:0 18px 20px 28px;margin-left:28px;border-left:1px dashed #bd995b;display:grid;gap:5px}
+.journey .stop:nth-child(2){margin-top:20px}
+.journey .stop:last-of-type{border:0;padding-bottom:4px}
+.stop>svg{position:absolute;left:-13px;top:-1px;background:var(--surface);color:#b5893b;box-sizing:content-box;padding:4px}
+.journey .stop small{color:var(--muted);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.journey .stay{display:grid;background:var(--tint);border-radius:10px;padding:10px 14px;margin:5px 0}
+.journey .stay span,.journey p{font-size:.81rem;color:var(--muted)}
+.journey p{margin:16px 20px}
+@media print{.journey .stop{break-inside:avoid}.journeyTop{color:black}.journey{overflow:visible}.ticket.printing{overflow:visible}}

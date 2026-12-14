@@ -1,6 +1,7 @@
 import {validOffer} from "./fares.js";
 import seed from "../src/data/catalog.json" with { type: "json" };
 import {quote} from "../src/custom.js";
+import {journey} from "../src/journeys.js";
 export const types = [
   "destinations",
   "packages",
@@ -244,6 +245,15 @@ export async function handle(req, { db, user, mode, env = {}, auth }) {
           (p.availableDates?.length && !p.availableDates.includes(d.start))
         )
           fail(400, "Check the selected package and travel date.");
+        const plan=journey(p.id,d.start);
+        if(plan){
+          d.plan=plan;
+          d.destination=p.destination;
+          d.departure=plan.origin;
+          d.end=plan.end;
+          d.hotel=plan.legs.map(l=>l.hotel).join(" · ");
+          d.transport=p.transport;
+        }
       }
       if(v.kind==="Custom booking"){
         const options={...v.options,destination:d.destination,departure:d.departure,start:d.start,end:d.end,adults:d.adults,children:d.children};

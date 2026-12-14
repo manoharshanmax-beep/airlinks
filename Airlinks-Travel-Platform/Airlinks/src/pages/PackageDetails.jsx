@@ -1,3 +1,5 @@
+import Journey from "../components/Journey";
+import {journey,journeyText} from "../journeys";
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../state";
@@ -33,6 +35,7 @@ export default function PackageDetails() {
           <p className="metas">
             {p.destination} · {duration(p)} · {p.style}
           </p>
+          <Journey plan={journey(p.id)}/>
           {p.images?.length > 1 && (
             <div>
               <img
@@ -84,7 +87,7 @@ export default function PackageDetails() {
             <small>FLIGHT ONLY · ONE WAY</small>
             <strong>Chennai → {air.to}</strong>
             <b>{rupees(air.price)} per person</b>
-            <small>Example from <a href={air.url} target="_blank" rel="noreferrer">Skyscanner ↗</a> · 14 Dec 2026. Separate from the package price.</small>
+            <small>Example from <a href={air.url} target="_blank" rel="noreferrer">Skyscanner ↗</a> · 14 Dec 2026. For comparison only. Flights are included in the sample package.</small>
             <Link className="quiet" to={"/custom-booking?flight=1&to="+encodeURIComponent(air.to)}>Compare flight fares →</Link>
           </div>}
           {session.whatsapp && (
@@ -110,6 +113,7 @@ export default function PackageDetails() {
                   p.description,
                   duration(p),
                   price(p),
+                  ...journeyText(journey(p.id)),
                   ...sections.flatMap(([k, v]) => [
                     k,
                     ...(Array.isArray(v) && v.length

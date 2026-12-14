@@ -151,7 +151,9 @@
       "travelType": "International",
       "style": "Honeymoon",
       "description": "An overwater-villa stay with a sandbank picnic, snorkelling and a sunset on the water.",
-      "images": ["/media/maldives.webp"],
+      "images": [
+        "/media/maldives.webp"
+      ],
       "days": 6,
       "nights": 5,
       "price": null,
@@ -167,7 +169,11 @@
       ],
       "accommodation": "Five nights in an overwater villa",
       "transport": "Return flights and airport transfers",
-      "sightseeing": ["Sandbank", "Lagoon", "Sunset dolphin cruise"],
+      "sightseeing": [
+        "Sandbank",
+        "Lagoon",
+        "Sunset dolphin cruise"
+      ],
       "inclusions": [
         "Round-trip flights",
         "Overwater villa 5 nights",
@@ -195,7 +201,9 @@
       "travelType": "International",
       "style": "Adventure",
       "description": "From Kuta to the highlands, this route takes in Tanah Lot, Ubud and the terraces of Tegallalang.",
-      "images": ["/media/bali.webp"],
+      "images": [
+        "/media/bali.webp"
+      ],
       "days": 7,
       "nights": 6,
       "price": null,
@@ -244,7 +252,9 @@
       "travelType": "International",
       "style": "Cultural",
       "description": "Travel by rail from Paris through Amsterdam to Berlin, with time for city walks and museums.",
-      "images": ["/media/paris.webp"],
+      "images": [
+        "/media/paris.webp"
+      ],
       "days": 12,
       "nights": 11,
       "price": null,
@@ -257,7 +267,11 @@
       ],
       "accommodation": "Three-star hotels",
       "transport": "International flights and a Eurail pass",
-      "sightseeing": ["Paris", "Amsterdam", "Berlin"],
+      "sightseeing": [
+        "Paris",
+        "Amsterdam",
+        "Berlin"
+      ],
       "inclusions": [
         "International flights",
         "Eurail pass",
@@ -283,7 +297,9 @@
       "travelType": "International",
       "style": "Luxury",
       "description": "Combine a Marina stay with Burj Khalifa, a desert safari and a last visit to the gold souk.",
-      "images": ["/media/dubai.webp"],
+      "images": [
+        "/media/dubai.webp"
+      ],
       "days": 4,
       "nights": 3,
       "price": null,
@@ -329,7 +345,9 @@
       "travelType": "International",
       "style": "Romantic",
       "description": "A city stay with time on the Seine and a visit to the Eiffel Tower.",
-      "images": ["/media/paris.webp"],
+      "images": [
+        "/media/paris.webp"
+      ],
       "days": null,
       "nights": 5,
       "price": null,
@@ -338,7 +356,10 @@
       "itinerary": [],
       "accommodation": "Four-star hotel",
       "transport": "Return flights",
-      "sightseeing": ["Seine", "Eiffel Tower"],
+      "sightseeing": [
+        "Seine",
+        "Eiffel Tower"
+      ],
       "inclusions": [
         "Round-trip flights",
         "4-star hotel · 5 nights",
@@ -359,7 +380,9 @@
       "travelType": "International",
       "style": "Beach",
       "description": "Balance beach time with a guided visit to Ubud and a spa session.",
-      "images": ["/media/bali.webp"],
+      "images": [
+        "/media/bali.webp"
+      ],
       "days": null,
       "nights": 7,
       "price": null,
@@ -368,7 +391,9 @@
       "itinerary": [],
       "accommodation": "Beachfront villa",
       "transport": "Return flights",
-      "sightseeing": ["Ubud"],
+      "sightseeing": [
+        "Ubud"
+      ],
       "inclusions": [
         "Round-trip flights",
         "Beachfront villa · 7 nights",
@@ -389,7 +414,9 @@
       "travelType": "International",
       "style": "Adventure",
       "description": "Explore the city, travel by rail and set aside a day for Mount Fuji.",
-      "images": ["/media/tokyo.webp"],
+      "images": [
+        "/media/tokyo.webp"
+      ],
       "days": null,
       "nights": 6,
       "price": null,
@@ -398,7 +425,10 @@
       "itinerary": [],
       "accommodation": "Boutique hotel",
       "transport": "Return flights and seven-day JR Pass",
-      "sightseeing": ["Mount Fuji", "Tokyo"],
+      "sightseeing": [
+        "Mount Fuji",
+        "Tokyo"
+      ],
       "inclusions": [
         "Round-trip flights",
         "Boutique hotel · 6 nights",
@@ -419,7 +449,9 @@
       "travelType": "International",
       "style": "Adventure",
       "description": "A Ring Road journey with a glacier hike and time at the Blue Lagoon.",
-      "images": ["/media/reykjavik.webp"],
+      "images": [
+        "/media/reykjavik.webp"
+      ],
       "days": null,
       "nights": 8,
       "price": null,
@@ -428,7 +460,10 @@
       "itinerary": [],
       "accommodation": "",
       "transport": "Return flights and a Ring Road tour",
-      "sightseeing": ["Ring Road", "Blue Lagoon"],
+      "sightseeing": [
+        "Ring Road",
+        "Blue Lagoon"
+      ],
       "inclusions": [
         "Round-trip flights",
         "Ring Road tour · 8 nights",
@@ -449,7 +484,9 @@
       "travelType": "International",
       "style": "Luxury",
       "description": "A resort stay combining the skyline of Downtown Dubai with a desert safari.",
-      "images": ["/media/dubai.webp"],
+      "images": [
+        "/media/dubai.webp"
+      ],
       "days": null,
       "nights": 5,
       "price": null,
@@ -458,7 +495,10 @@
       "itinerary": [],
       "accommodation": "Five-star resort",
       "transport": "Return flights",
-      "sightseeing": ["Burj Khalifa", "Desert safari"],
+      "sightseeing": [
+        "Burj Khalifa",
+        "Desert safari"
+      ],
       "inclusions": [
         "Round-trip flights",
         "5-star resort · 5 nights",
@@ -479,7 +519,9 @@
       "travelType": "International",
       "style": "Beach",
       "description": "Divide the stay between the temples of Bangkok and the islands off Phuket.",
-      "images": ["/media/bangkok.webp"],
+      "images": [
+        "/media/bangkok.webp"
+      ],
       "days": null,
       "nights": 10,
       "price": null,
@@ -488,7 +530,10 @@
       "itinerary": [],
       "accommodation": "Split hotel stay",
       "transport": "Return flights",
-      "sightseeing": ["Bangkok temples", "Phi Phi Islands"],
+      "sightseeing": [
+        "Bangkok temples",
+        "Phi Phi Islands"
+      ],
       "inclusions": [
         "Round-trip flights",
         "Hotel · 10 nights (split)",
@@ -509,7 +554,9 @@
       "travelType": "International",
       "style": "Education",
       "description": "The suggested Florida school-group programme brings together space science, a campus visit and time on the Space Coast.",
-      "images": ["/media/orlando.webp"],
+      "images": [
+        "/media/orlando.webp"
+      ],
       "days": 8,
       "nights": 7,
       "price": null,
@@ -546,6 +593,85 @@
       "exclusions": [],
       "availableDates": [],
       "source": "https://airlinks.in/src/features/stem-tour.js"
+    },
+    {
+      "id": "jaffna-sea",
+      "title": "Jaffna by Sea",
+      "destinationId": "jaffna",
+      "destination": "Jaffna via Kankesanthurai",
+      "country": "Sri Lanka",
+      "travelType": "International",
+      "style": "Ferry",
+      "description": "Sail from Nagapattinam in Tamil Nadu to northern Sri Lanka and explore Jaffna over two nights.",
+      "images": [
+        "/media/jaffna.svg"
+      ],
+      "days": 3,
+      "nights": 2,
+      "price": null,
+      "currency": "INR",
+      "priceNote": "Request a quote",
+      "itinerary": [
+        "Day 1 · Nagapattinam to Kankesanthurai by ferry and car to Jaffna",
+        "Day 2 · Jaffna Fort and public library tour",
+        "Day 3 · Drive to the port and sail back to Nagapattinam"
+      ],
+      "accommodation": "Jetwing Jaffna (proposed)",
+      "transport": "Passenger ferry and private car",
+      "sightseeing": [
+        "Jaffna Fort",
+        "Jaffna Public Library"
+      ],
+      "inclusions": [
+        "Return passenger ferry",
+        "Port transfers by car",
+        "Hotel stay"
+      ],
+      "exclusions": [
+        "Meals",
+        "Personal expenses",
+        "Vehicle carriage",
+        "Visa fees"
+      ],
+      "availableDates": []
+    },
+    {
+      "id": "alibaug-sea",
+      "title": "Alibaug by Sea",
+      "destinationId": "alibaug",
+      "destination": "Alibaug via Mandwa",
+      "country": "India",
+      "travelType": "Domestic",
+      "style": "Ferry",
+      "description": "Leave Mumbai from Ferry Wharf, sail to Mandwa and continue by car for a night in Alibaug.",
+      "images": [
+        "/media/alibaug.svg"
+      ],
+      "days": 2,
+      "nights": 1,
+      "price": null,
+      "currency": "INR",
+      "priceNote": "Request a quote",
+      "itinerary": [
+        "Day 1 · Mumbai to Mandwa by ferry, car to Alibaug and beach visit",
+        "Day 2 · Return to Mandwa by car and take the ferry to Mumbai"
+      ],
+      "accommodation": "Outpost Alibaug (proposed)",
+      "transport": "Passenger ferry and private car",
+      "sightseeing": [
+        "Alibaug Beach"
+      ],
+      "inclusions": [
+        "Return passenger ferry",
+        "Port transfers by car",
+        "Hotel stay"
+      ],
+      "exclusions": [
+        "Meals",
+        "Personal expenses",
+        "Vehicle carriage"
+      ],
+      "availableDates": []
     }
   ],
   "offers": [],

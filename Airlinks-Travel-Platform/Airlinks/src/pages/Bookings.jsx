@@ -1,3 +1,5 @@
+import Journey from "../components/Journey";
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useApp, api } from "../state";
@@ -70,6 +72,7 @@ export default function Bookings() {
               {r.status === "Confirmed" && days >= 0 && (
                 <p>{days} days until departure</p>
               )}
+              <Journey plan={r.plan}/>
               <details>
                 <summary>Enquiry details</summary>
                 <p>
