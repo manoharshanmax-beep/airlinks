@@ -23,7 +23,7 @@ export function Brand() {
   );
 }
 export function Header() {
-  const { t, lang, setLang, currency, setCurrency, theme, setTheme } = useApp(),
+  const { session, t, lang, setLang, currency, setCurrency, theme, setTheme } = useApp(),
     loc = useLocation(),
     [panel, set] = useState(""),
     ref = useRef(null);
@@ -75,7 +75,9 @@ export function Header() {
             Services <ChevronDown size={13} />
           </button>
         </nav>
-        <div className="navright">
+        <style>{`@media(max-width:560px){.navright.demo .pill{display:none}} @media(min-width:901px) and (max-width:1100px){.navright.demo .pill{display:none}}`}</style>
+        <div className={session.mode==="demo"?"navright demo":"navright"}>
+          {session.mode==="demo" && <Link style={{fontSize:14,fontWeight:700}} to={session.user?"/bookings":"/login"}>{session.user?"My trips":"Demo login"}</Link>}
           <button
             className="locale"
             onClick={() => trigger("settings")}

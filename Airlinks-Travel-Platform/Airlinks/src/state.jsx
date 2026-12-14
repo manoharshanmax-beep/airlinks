@@ -1,6 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import seed from "./data/catalog.json";
-let client;
+let client, demoMode = false;
+function history(key, update) {
+  const items = JSON.parse(localStorage.getItem(key) || "[]");
+  if (!update) return items;
+  localStorage.setItem(key, JSON.stringify(update(items).slice(0,50)));
+}
 export async function supa() {
   if (!import.meta.env.VITE_SUPABASE_URL) return null;
   if (!client) {
@@ -13,6 +18,8 @@ export async function supa() {
   return client;
 }
 export async function api(path, method = "GET", v) {
+  if (demoMode && method === "GET" && ["requests","saved"].includes(path))
+    return history("al-demo-" + path);
   const c = await supa(),
     token = c && (await c.auth.getSession()).data.session?.access_token;
   const r = await fetch("/api/" + path, {
@@ -25,6 +32,15 @@ export async function api(path, method = "GET", v) {
   });
   const j = await r.json().catch(() => ({ error: "Service unavailable." }));
   if (!r.ok || j.error) throw Error(j.error || "Please retry.");
+  if (path === "session") demoMode = j.mode === "demo";
+  if (demoMode && path.startsWith("saved/")) {
+    const id = path.slice(6);
+    history("al-demo-saved", rows => method === "PUT" ? [...new Set([id,...rows])] : rows.filter(x=>x!==id));
+  }
+  if (j.demo && path === "requests" && method === "POST") {
+    const {key,id,created,kind,destination,start,end,adults,children,total,title,status,demo} = j;
+    history("al-demo-requests", rows => [{key,id,created,kind,destination,start,end,adults,children,total,title,status,demo},...rows.filter(r=>r.key!==key)]);
+  }
   return j;
 }
 const C = createContext(null);
@@ -49,7 +65,7 @@ export function Provider({ children }) {
     [ready, ok] = useState(false),
     [notice, note] = useState("");
   const [lang, setLang] = pref("al-lang", "EN"),
-    [currency, setCurrency] = pref("al-currency", "USD"),
+    [currency, setCurrency] = pref("al-currency", "INR"),
     [theme, setTheme] = pref("al-theme", "light"),
     [guest, sg] = pref("al-saved", []),
     [compare, sc] = pref("al-compare", []),
@@ -135,7 +151,7 @@ export function Provider({ children }) {
     if (p.price == null) return "Price on enquiry";
     const n = amount(p);
     return (
-      (n !== null && currency !== p.currency ? "≈ " : "") +
+      (session.mode === "demo" ? "Demo · " : "") + (n !== null && currency !== p.currency ? "≈ " : "") +
       new Intl.NumberFormat("en", {
         style: "currency",
         currency: n === null ? p.currency : currency,

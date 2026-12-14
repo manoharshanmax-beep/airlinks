@@ -69,10 +69,9 @@ export default function PackageDetails() {
             <small>Exchange rate · {fx?.date}</small>
           )}
           <p>
-            Choose your dates and traveller count. The team will review
-            availability before confirming.
+            {session.mode === "demo" ? "Sample fare per adult. Children travel at half price. Try booking without paying." : "Choose your dates and traveller count. The team will review availability before confirming."}
           </p>
-          <Link className="pill lime" to={url + "&kind=Booking"}>
+          <Link className="pill lime" to={session.mode === "demo" && !session.user ? "/login?next="+encodeURIComponent(url+"&kind=Booking") : url + "&kind=Booking"}>
             Book now
           </Link>
           <Link className="pill subtle" to={url + "&kind=Package"}>

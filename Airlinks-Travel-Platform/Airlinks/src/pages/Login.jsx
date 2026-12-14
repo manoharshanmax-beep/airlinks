@@ -11,6 +11,7 @@ export default function Login() {
     [busy, lock] = useState(false),
     n = p.get("next"),
     next = n && /^\/(?!\/)/.test(n) && !n.includes("\\") ? n : "/bookings";
+  const demo = session.mode === "demo";
   async function submit(e) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
@@ -31,7 +32,7 @@ export default function Login() {
           note("Check your email to confirm registration, then sign in.");
           return;
         }
-      } else await api("auth/" + (reg ? "register" : "login"), "POST", f);
+      } else await api("auth/" + (!demo && reg ? "register" : "login"), "POST", f);
       await identify();
       nav(next);
     } catch (e) {
@@ -85,12 +86,13 @@ export default function Login() {
           </>
         ) : session.mode ? (
           <>
-            <h2>{reg ? "Create an account" : "Welcome back."}</h2>
+            <h2>{demo ? "Try a demo trip" : reg ? "Create an account" : "Welcome back."}</h2>
+            {demo && <p>Use the prefilled login. Demo trips stay in this browser, visible to anyone using it. Use fictional details only.</p>}
             <form onSubmit={submit}>
               <label>
                 Email
                 <input
-                  name="email"
+                  name="email" defaultValue={demo ? "demo@airlinks.example" : ""}
                   type="email"
                   required
                   autoComplete="email"
@@ -100,7 +102,7 @@ export default function Login() {
                 Password
                 <input
                   type="password"
-                  name="password"
+                  name="password" defaultValue={demo ? "Travel1234" : ""}
                   required
                   minLength={10}
                   maxLength={128}
@@ -108,12 +110,12 @@ export default function Login() {
                 />
               </label>
               <button disabled={busy} className="pill primary">
-                {busy ? "Please wait…" : reg ? "Register" : "Sign in"}
+                {busy ? "Please wait…" : demo ? "Sign in to demo" : reg ? "Register" : "Sign in"}
               </button>
             </form>
-            <button className="quiet" onClick={() => set(!reg)}>
+            {!demo && <button className="quiet" onClick={() => set(!reg)}>
               {reg ? "Already registered? Sign in" : "Create an account"}
-            </button>
+            </button>}
           </>
         ) : (
           <p role="alert">{error || "Account service unavailable."}</p>

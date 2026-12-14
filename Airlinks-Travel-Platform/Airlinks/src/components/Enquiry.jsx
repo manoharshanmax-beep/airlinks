@@ -17,11 +17,14 @@ export const names = {
   activities: "Activities",
   requirements: "Special requirements",
 };
+import Ticket from "./Ticket";
+import { rates, fare, rupees } from "../demo";
 export default function Enquiry({ kind = "Trip planner", pack }) {
   const { data, session, t } = useApp(),
     [p] = useSearchParams(),
     loc = useLocation(),
     draft = "al-draft:" + loc.pathname + loc.search;
+  const demo = session.mode === "demo", booking = demo && kind === "Booking";
   const [f, set] = useState(() => {
       try {
         const old = JSON.parse(sessionStorage.getItem(draft));
@@ -47,9 +50,12 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
     if (session.user?.email && !f.email)
       set((v) => ({ ...v, email: session.user.email }));
   }, [session.user?.email]);
+  useEffect(()=>{
+    if (demo) set(v=>({...v,name:v.name||"Demo Traveller",email:v.email||"demo@airlinks.example"}));
+  },[demo]);
   const full = ["Trip planner", "Package", "Booking"].includes(kind),
     general = kind === "General",
-    fields = [
+    fields = booking ? ["name","email","destination","start","adults","children"] : [
       "name",
       "email",
       ...(!general
@@ -98,6 +104,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
         packageId: pack?.id,
       });
       done(r);
+      window.scrollTo(0,0);
       sessionStorage.removeItem(draft);
     } catch (e) {
       error(e.message);
@@ -105,11 +112,13 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
       lock(false);
     }
   }
+  if (receipt?.demo && receipt.status === "Confirmed") return <>
+    <Ticket trip={receipt}/><center><Link className="pill primary" to="/bookings">View my bookings</Link></center></>;
   if (receipt)
     return (
       <section className="panel" role="status">
         <Check />
-        <h2>Request received</h2>
+        <h2>{demo ? "Demo enquiry saved" : "Request received"}</h2>
         <p>
           Your reference is <b>{receipt.id}</b>. Follow its status in My
           bookings.
@@ -127,13 +136,15 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
       <section className="panel">
         <span className="eyebrow">
           <i />
-          {kind} enquiry
+          {demo ? "Demo · " + kind : kind + " enquiry"}
         </span>
         <h2>
           {review
-            ? t("Review your enquiry", "கோரிக்கையை சரிபார்க்கவும்")
+            ? booking ? "Review your trip" : t("Review your enquiry", "கோரிக்கையை சரிபார்க்கவும்")
             : t("Your details", "உங்கள் விவரங்கள்")}
         </h2>
+        {demo && <p>Use sample details only. Nothing will be sent to a travel agent.</p>}
+        {booking && <p aria-live="polite">₹{rates[pack.id].toLocaleString("en-IN")} per adult · Children 50% off<br/><strong>Total {rupees(fare(pack.id,f.adults,f.children))}</strong> · No payment required</p>}
         {err && (
           <p role="alert" className="error">
             {err}
@@ -155,7 +166,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
               {session.user ? (
                 <button className="pill primary" disabled={busy} onClick={send}>
                   <Send size={16} />
-                  {busy ? "Submitting…" : "Submit enquiry"}
+                  {busy ? "Submitting…" : booking ? "Confirm demo booking" : demo ? "Save demo enquiry" : "Submit enquiry"}
                 </button>
               ) : (
                 <Link
@@ -258,7 +269,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
               ))}
             </datalist>
             <button className="pill primary">
-              {t("Review enquiry", "கோரிக்கையைப் பார்க்க")}
+              {booking ? "Review booking" : t("Review enquiry", "கோரிக்கையைப் பார்க்க")}
             </button>
           </form>
         )}
@@ -280,8 +291,7 @@ export default function Enquiry({ kind = "Trip planner", pack }) {
         )}
         <hr />
         <p>
-          The team reviews your dates, availability and final quote before
-          confirming the trip.
+          {demo ? "Demo trips are saved in this browser only." : "The team reviews your dates, availability and final quote before confirming the trip."}
         </p>
       </aside>
     </div>

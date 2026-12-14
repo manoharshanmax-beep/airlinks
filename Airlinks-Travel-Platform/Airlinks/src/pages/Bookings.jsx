@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useApp, api } from "../state";
 import { Page, Empty } from "../components/Shared";
+import Ticket from "../components/Ticket";
 export default function Bookings() {
   const { session, ready } = useApp(),
     [rows, set] = useState(null),
@@ -47,13 +48,14 @@ export default function Bookings() {
       ) : !rows.length ? (
         <Empty
           title="Your journeys start here"
-          to="/planner"
+          to="/packages"
           label="Plan a trip"
         >
           Submitted requests will appear here.
         </Empty>
       ) : (
         rows.map((r) => {
+          if(r.demo && r.status==="Confirmed") return <Ticket key={r.key} trip={r}/>;
           const days = Math.ceil((Date.parse(r.start) - Date.now()) / 86400000);
           return (
             <article className="panel request" key={r.key}>
@@ -63,7 +65,7 @@ export default function Bookings() {
               <h3>{r.destination || r.kind}</h3>
               <b>{r.status}</b>
               <p>
-                {r.start || "Flexible dates"} · {r.email}
+                {r.start || "Flexible dates"} · {r.demo?"Demo enquiry":r.email}
               </p>
               {r.status === "Confirmed" && days >= 0 && (
                 <p>{days} days until departure</p>
